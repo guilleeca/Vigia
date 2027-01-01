@@ -194,28 +194,23 @@ vigia servir                             # copilot con IA en la aplicación
 vigia preguntar "¿Qué tengo que mirar primero esta semana?"
 ```
 
-Para usar **Claude de IndesIA**, guarda estos campos en `.env.local` en la raíz del proyecto.
-Usa la URL completa de «Endpoint (Anthropic)» del PDF y la clave «LLM endpoints» de 1Password.
-
-```dotenv
-VIGIA_LLM_PROVIDER=claude-indesia
-VIGIA_LLM_MODEL=claude-sonnet-5-5
-ANTHROPIC_ENDPOINT=https://<recurso>.services.ai.azure.com/anthropic/v1/messages
-AZURE_OPENAI_API_KEY=<clave LLM endpoints>
-```
+Para usar **Claude** directamente con la API de Anthropic, elige `anthropic` en el ejemplo anterior.
+En la terminal donde vas a ejecutar Vigía, define `VIGIA_LLM_MODEL` con el identificador de un modelo
+disponible en tu cuenta y `ANTHROPIC_API_KEY` con tu clave de API. Vigía no lee esta clave de `.env.local`.
 
 Reinicia `vigia servir` y pregunta por una alerta en el chat. El pie «Redactado por la IA»
 identifica una respuesta que superó el control de cifras. Si el servicio falla, se muestra la respuesta estándar.
 El servidor envía la pregunta y las fichas de las alertas seleccionadas al recurso configurado.
 
-Para probar **Azure OpenAI de IndesIA** en el mismo equipo, conserva la clave compartida
-`AZURE_OPENAI_API_KEY`, cambia el valor de `VIGIA_LLM_PROVIDER` en `.env.local` y completa estos campos.
-Copia la URL completa de «Endpoint (OpenAI)» del PDF, incluida la versión de API.
+Para usar **Azure OpenAI**, guarda estos campos en `.env.local` en la raíz del proyecto.
+Usa la URL base y la clave de tu recurso, junto con el nombre que asignaste al despliegue.
+Si ya exportaste `VIGIA_LLM_PROVIDER` en la terminal, ejecuta `unset VIGIA_LLM_PROVIDER` antes de reiniciar el servidor.
 
 ```dotenv
 VIGIA_LLM_PROVIDER=azure
-AZURE_OPENAI_ENDPOINT=https://<recurso>.cognitiveservices.azure.com/openai/responses?api-version=2025-04-01-preview
-AZURE_OPENAI_DEPLOYMENT=gpt-6.1-sol             # o gpt-6-luna
+AZURE_OPENAI_ENDPOINT=https://<recurso>.openai.azure.com/
+AZURE_OPENAI_API_KEY=<clave de tu recurso>
+AZURE_OPENAI_DEPLOYMENT=<nombre de tu despliegue>
 ```
 
 **Estado (26/11/2026).** Funcionan los dos proveedores con los datos reales: 10 explicaciones y 6 preguntas
@@ -233,7 +228,7 @@ desde la web, todas redactadas por la IA y sin cifras descartadas por el control
 `http://localhost:8000`, entra en el detalle de una alerta y pregunta «¿Qué conviene revisar?».
 Comprueba que la respuesta lleva el pie «Redactado por la IA · cifras comprobadas por el motor».
 El mensaje de arranque indica que hay un proveedor configurado. Ese pie confirma que respondió a la pregunta.
-Para volver a Claude, cambia el selector a `claude-indesia` y reinicia el servidor.
+Para volver a Claude, ejecuta `export VIGIA_LLM_PROVIDER=anthropic` en la terminal donde configuraste el modelo y la clave de Anthropic y reinicia el servidor.
 Las variables ya definidas en la terminal tienen prioridad sobre `.env.local`, que Git ignora.
 
 **Chat con herramientas (`/api/copilot`).** Con la IA configurada, el chat no recibe una tabla: el modelo pide
